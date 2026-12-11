@@ -1,0 +1,10 @@
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\config\SecurityConfig.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\controller\DashboardController.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\controller\ProductController.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\controller\StockController.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\dto\StockRequest.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\InventoryApplication.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\model\Product.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\model\StockMovement.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\repository\ProductRepository.java
+C:\Users\Admin\Downloads\Inventory Management System\src\main\java\com\sabari\inventory\repository\StockMovementRepository.java

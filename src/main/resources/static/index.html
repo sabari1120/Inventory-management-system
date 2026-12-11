@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">▦</span><div><b>StockWise</b><small>Inventory Manager</small></div></div>
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav active" href="#dashboard">▦ &nbsp; Dashboard</a>
+    <a class="nav" href="#products">▤ &nbsp; Products</a>
+    <a class="nav" href="#stock">⇅ &nbsp; Stock movement</a>
+    <div class="sidebar-note"><b>Keep stock under control</b><p>Track products and stock changes from one place.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">INVENTORY / OVERVIEW</p><h1>Inventory dashboard</h1></div><div class="header-actions"><span class="admin-pill">● Admin workspace</span><button class="secondary" id="logoutButton" type="button">Log out</button></div></header>
+
+    <section id="dashboard">
+      <div class="stats">
+        <article class="stat-card"><span>Total products</span><strong id="totalProducts">0</strong><small>Unique product records</small></article>
+        <article class="stat-card"><span>Total units in stock</span><strong id="totalUnits">0</strong><small>Across all products</small></article>
+        <article class="stat-card"><span>Low-stock products</span><strong id="lowStock">0</strong><small>At or below reorder level</small></article>
+        <article class="stat-card"><span>Stock value</span><strong id="stockValue">₹0.00</strong><small>Price × quantity</small></article>
+      </div>
+    </section>
+
+    <section id="products" class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">CATALOGUE</p><h2>Products</h2></div><button class="primary" id="addButton">＋ Add product</button></div>
+      <div class="toolbar"><input id="search" placeholder="Search by product name or SKU..." aria-label="Search products"><span id="productCount">0 products</span></div>
+      <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>CATEGORY</th><th>PRICE</th><th>QUANTITY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="productRows"><tr><td colspan="7" class="empty">Loading products...</td></tr></tbody></table></div>
+    </section>
+
+    <section id="stock" class="panel stock-panel">
+      <div class="panel-heading"><div><p class="eyebrow">INVENTORY CONTROL</p><h2>Stock movement</h2></div></div>
+      <form id="stockForm" class="stock-form">
+        <label>Product<select id="stockProduct" required></select></label>
+        <label>Movement<select id="movementType"><option value="in">Stock in (purchase)</option><option value="out">Stock out (sale/use)</option></select></label>
+        <label>Quantity<input id="stockQuantity" type="number" min="1" value="1" required></label>
+        <label>Note<input id="stockNote" maxlength="250" placeholder="Optional note"></label>
+        <button class="primary" type="submit">Update stock</button>
+      </form>
+      <p class="hint">Stock in increases quantity. Stock out decreases quantity and is blocked if there is not enough stock.</p>
+      <h3 class="subheading">Recent stock movements</h3>
+      <div id="movementList" class="movement-list"><p class="empty">No movements recorded yet.</p></div>
+    </section>
+    <footer>StockWise Inventory Manager · Learning project</footer>
+  </main>
+
+  <dialog id="productDialog">
+    <form id="productForm" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">PRODUCT DETAILS</p><h2 id="dialogTitle">Add product</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <input type="hidden" id="productId">
+      <label>Product name<input id="name" maxlength="120" required placeholder="e.g. Wireless mouse"></label>
+      <label>SKU / product code<input id="sku" maxlength="60" required placeholder="e.g. MOU-001"></label>
+      <label>Category<input id="category" maxlength="80" required placeholder="e.g. Accessories"></label>
+      <div class="two-col"><label>Price (₹)<input id="price" type="number" min="0" step="0.01" required></label><label>Quantity<input id="quantity" type="number" min="0" step="1" required></label></div>
+      <label>Low-stock alert level<input id="reorderLevel" type="number" min="0" value="5" required></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save product</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

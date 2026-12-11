@@ -1,0 +1,10 @@
+com\sabari\inventory\InventoryApplication.class
+com\sabari\inventory\model\Product.class
+com\sabari\inventory\repository\ProductRepository.class
+com\sabari\inventory\controller\ProductController.class
+com\sabari\inventory\controller\StockController.class
+com\sabari\inventory\repository\StockMovementRepository.class
+com\sabari\inventory\config\SecurityConfig.class
+com\sabari\inventory\model\StockMovement.class
+com\sabari\inventory\dto\StockRequest.class
+com\sabari\inventory\controller\DashboardController.class
